@@ -5,3 +5,4 @@ __pycache__/
 .venv/
 projects/01-agent-governance/state.json
 projects/01-agent-governance/audit.log.jsonl
+__pycache__/
