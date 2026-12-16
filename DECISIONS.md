@@ -1,0 +1,7 @@
+# DECISIONS (qué, por qué, fecha)
+- D-1 (16 dic) Aprender haciendo, un mini-proyecto de 2–3 h por tema, no fichas. Por qué: Ana lo pidió; las fichas no le sirven para aprender.
+- D-2 (16 dic) Todo gratis. Por qué: Ana no quiere gastar; cuenta gratuita de Azure = 200 $ 30 días, y no cobran si no se pasa a pago por uso (confianza MODERADA, página de Azure free account).
+- D-3 (16 dic) Orden: 1 gobernanza (gratis, local, nunca la había entendido, la piden), 2 contenedor/hosted agent, 3 landing zone. Por qué: de menos a más dependencia de Azure.
+- D-4 (16 dic) Un solo agente trabajando, sin subagentes en paralelo. Por qué: cada agente relee contexto y gasta más tokens; Ana lo decidió.
+- D-5 (16 dic) Hechos técnicos verificados en Microsoft Learn: landing zone = plataforma (una por tenant) + workload (una por carga; dev/test/prod), 8 áreas de diseño, acceleradores Bicep/Terraform/portal. Hosted agents = código propio en contenedor (ACR), sandbox VM por sesión, identidad Entra propia por agente, VNet propia, trazas OpenTelemetry→App Insights, facturación por CPU/memoria asignadas por sesión activa (incl. inactividad hasta suspensión), versiones inmutables, Python y C#. La página NO indica si es GA (solo A2A passthrough es preview): verificar. Gobernanza de agentes (CAF): inventario con dueño, mínimo privilegio, riesgo = autonomía × impacto, políticas, ciclo de vida.
+- D-6 (16 dic) Repo y documentación como fuente única; AGENTS.md es el contrato para cualquier modelo. Por qué: portabilidad Claude↔ChatGPT/Codex.
