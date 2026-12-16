@@ -2,12 +2,26 @@ import json
 import sys
 
 REGISTRY_FILE = "registry.json"
+STATE_FILE = "state.json"  # money spent today per agent; created automatically
 
 
 def load_registry():
     with open(REGISTRY_FILE) as f:
         data = json.load(f)
     return {agent["id"]: agent for agent in data["agents"]}
+
+
+def load_state():
+    try:
+        with open(STATE_FILE) as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {}
+
+
+def save_state(state):
+    with open(STATE_FILE, "w") as f:
+        json.dump(state, f, indent=2)
 
 
 def decide(agent_id, action, cost_eur):
@@ -19,7 +33,14 @@ def decide(agent_id, action, cost_eur):
     # R2: the action must be inside the agent's allowed scope
     if action not in agent["allowed_actions"]:
         return "DENY", "R2: action outside the agent's scope"
-    return "ALLOW", "no rule blocked it (only R1 and R2 exist so far)"
+    # R3: today's spending plus this request must stay within the daily budget
+    state = load_state()
+    spent = state.get(agent_id, 0)
+    if spent + cost_eur > agent["daily_budget_eur"]:
+        return "DENY", f"R3: budget exceeded ({spent} spent + {cost_eur} > {agent['daily_budget_eur']})"
+    state[agent_id] = spent + cost_eur
+    save_state(state)
+    return "ALLOW", "no rule blocked it (only R1, R2 and R3 exist so far)"
 
 
 if __name__ == "__main__":
