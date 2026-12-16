@@ -47,3 +47,18 @@ Límites: no gestiona identidades reales, ni autenticación, ni concurrencia; el
 
 ## 7. Cómo conecta con Azure (para contarlo, sin haberlo desplegado)
 Registro ≈ inventario de agentes con dueño; R2 ≈ mínimo privilegio (RBAC); R3 ≈ presupuestos/cuotas; R4 ≈ aprobación humana; log ≈ trazas/auditoría. Verificar nombres exactos de servicios en Microsoft Learn antes de citarlos.
+
+## 8. Objetivo, por qué, roadmap y habilidades (añadido a petición de Ana, 16 dic)
+**Objetivo.** (a) Entrevista del 22 dic con Björn: poder decir "lo he montado yo" sobre gobernanza de IA, tema que Ana no conocía y que Arc Theory pide. (b) Competencia real: entender cómo se controla qué hace un agente. (c) Portfolio: un repo que explica lo que hace.
+**Qué pasa si no se hace.** Ana llegaría habiendo leído, no hecho; Björn evalúa comprensión de arquitectura y de cómo funcionan los agentes, y ella aprende haciendo (D-1). Además, sin gobernanza no tiene respuesta a "¿quién responde si el agente falla?".
+**Roadmap (propuesta, ajustable; tokens de Ana limitados hasta jue 17 dic 20:00).**
+| Cuándo | Qué |
+|---|---|
+| mié 16 – jue 17 | Proyecto 1 gobernanza (pasos 1–9) |
+| vie 18 – sáb 19 | Proyecto 2 contenedor/hosted agent (Docker, trazas) |
+| dom 20 – lun 21 | Proyecto 3 landing zone + historia STAR "discrepé" + simulacro |
+| mar 22, 10:30 | 2ª entrevista con Björn |
+**Herramientas.** Python 3.12, JSON/JSONL, git y GitHub, unittest. Después: Docker, OpenTelemetry, Azure Policy/RBAC (proyectos 2 y 3).
+**Habilidades que se practican** (INFERENCIA, no sacada de una oferta concreta: salen de lo que Björn dijo del puesto, a saber arquitectura, gobernanza, logging de datos, orquestación y plataforma; si Ana pega la oferta, se mapea exacto):
+- Gobernanza como código (policy-as-code) · Mínimo privilegio y control de acceso · Clasificación de riesgo (autonomía × impacto) · Auditoría y logging · Supervisión humana (human-in-the-loop) · Pruebas automáticas · Documentación para otro equipo.
+**Qué respuestas de entrevista habilita:** "¿quién puede hacer qué, quién responde si falla, cómo se demuestra?" y "¿cómo controlas a un agente en producción?". Con la salvedad honesta del apartado 6.
