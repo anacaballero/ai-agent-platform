@@ -38,9 +38,13 @@ def decide(agent_id, action, cost_eur):
     spent = state.get(agent_id, 0)
     if spent + cost_eur > agent["daily_budget_eur"]:
         return "DENY", f"R3: budget exceeded ({spent} spent + {cost_eur} > {agent['daily_budget_eur']})"
+    # R4: risk = autonomy x impact; 6 or more needs a human
+    risk = agent["autonomy"] * agent["impact"]
+    if risk >= 6:
+        return "NEEDS_HUMAN", f"R4: risk {risk} >= 6, a person must approve"
     state[agent_id] = spent + cost_eur
     save_state(state)
-    return "ALLOW", "no rule blocked it (only R1, R2 and R3 exist so far)"
+    return "ALLOW", "no rule blocked it (R1 to R4 passed)"
 
 
 if __name__ == "__main__":
