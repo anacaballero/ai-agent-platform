@@ -17,7 +17,7 @@
       "allowed_actions": ["read_data", "update_database"],
       "daily_budget_eur": 3, "autonomy": 3, "impact": 3,
       "action_risk": {
-        "read_data": {"autonomy": 1, "impact": 1},
+        "read_data": {"autonomy": 3, "impact": 1},
         "update_database": {"autonomy": 3, "impact": 3}
       }
     }
