@@ -15,7 +15,11 @@ def decide(agent_id, action, cost_eur):
     # R1: the agent must be in the registry
     if agent_id not in registry:
         return "DENY", "R1: agent not in registry"
-    return "ALLOW", "no rule blocked it (only R1 exists so far)"
+    agent = registry[agent_id]
+    # R2: the action must be inside the agent's allowed scope
+    if action not in agent["allowed_actions"]:
+        return "DENY", "R2: action outside the agent's scope"
+    return "ALLOW", "no rule blocked it (only R1 and R2 exist so far)"
 
 
 if __name__ == "__main__":
