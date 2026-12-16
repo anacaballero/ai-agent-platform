@@ -1,7 +1,25 @@
 {
   "agents": [
-    {"id": "report-writer", "owner": "ana", "allowed_actions": ["read_data", "write_report"], "daily_budget_eur": 10, "autonomy": 1, "impact": 1},
-    {"id": "email-sender", "owner": "ana", "allowed_actions": ["send_email"], "daily_budget_eur": 5, "autonomy": 2, "impact": 3},
-    {"id": "data-cleaner", "owner": "ana", "allowed_actions": ["read_data", "update_database"], "daily_budget_eur": 3, "autonomy": 3, "impact": 3}
+    {
+      "id": "report-writer", "owner": "ana",
+      "allowed_actions": ["read_data", "write_report"],
+      "daily_budget_eur": 10, "autonomy": 1, "impact": 1,
+      "action_risk": {}
+    },
+    {
+      "id": "email-sender", "owner": "ana",
+      "allowed_actions": ["send_email"],
+      "daily_budget_eur": 5, "autonomy": 2, "impact": 3,
+      "action_risk": {}
+    },
+    {
+      "id": "data-cleaner", "owner": "ana",
+      "allowed_actions": ["read_data", "update_database"],
+      "daily_budget_eur": 3, "autonomy": 3, "impact": 3,
+      "action_risk": {
+        "read_data": {"autonomy": 1, "impact": 1},
+        "update_database": {"autonomy": 3, "impact": 3}
+      }
+    }
   ]
 }

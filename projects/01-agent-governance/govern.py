@@ -38,8 +38,10 @@ def decide(agent_id, action, cost_eur):
     spent = state.get(agent_id, 0)
     if spent + cost_eur > agent["daily_budget_eur"]:
         return "DENY", f"R3: budget exceeded ({spent} spent + {cost_eur} > {agent['daily_budget_eur']})"
-    # R4: risk = autonomy x impact; 6 or more needs a human
-    risk = agent["autonomy"] * agent["impact"]
+    # R4: risk = autonomy x impact; 6 or more needs a human.
+    # If the agent has a specific rating for this action, use it; otherwise use the agent's own.
+    rating = agent.get("action_risk", {}).get(action, agent)
+    risk = rating["autonomy"] * rating["impact"]
     if risk >= 6:
         return "NEEDS_HUMAN", f"R4: risk {risk} >= 6, a person must approve"
     state[agent_id] = spent + cost_eur
