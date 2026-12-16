@@ -22,7 +22,7 @@ Principio de Arc Theory: "lo que debe cumplirse, en código; el modelo solo inte
 | R3 | Gasto del día + coste de la petición > presupuesto | DENY |
 | R4 | Riesgo = autonomía × impacto ≥ 6 | NEEDS_HUMAN |
 | R5 | Ninguna anterior | ALLOW |
-Origen de la fórmula de riesgo y del inventario con dueño: Cloud Adoption Framework de Microsoft (gobernanza de agentes), ver DECISIONS.md D-5.
+La fórmula de riesgo (autonomía × impacto) es una convención nuestra para el ejercicio, NO verificada como definición de Microsoft. Que un inventario de agentes con dueño y el mínimo privilegio son prácticas de gobernanza: ver DECISIONS.md D-5 (pendiente de reverificar la cita exacta en Microsoft Learn).
 
 ## 4. Agentes de ejemplo (ficticios, para practicar)
 - `report-writer`: lee datos, redacta informes. Autonomía 1, impacto 1.

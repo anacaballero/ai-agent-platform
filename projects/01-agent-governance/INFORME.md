@@ -25,7 +25,7 @@ Un archivo con una ficha por agente. Ejemplo real de lo que escribiremos (datos 
 - `autonomy` (1–3): cuánto actúa sin que nadie lo mire. `impact` (1–3): cuánto daño puede hacer una acción mala.
 
 ## 4. Las reglas, con ejemplos
-Riesgo = autonomía × impacto (HECHO: es la idea del Cloud Adoption Framework de Microsoft, según DECISIONS D-5). Ejemplo: `email-sender` = 2×3 = 6.
+Riesgo = autonomía × impacto: convención NUESTRA para el ejercicio (la fórmula exacta no está verificada en la documentación de Microsoft; no la atribuyas a Microsoft en la entrevista). Ejemplo: `email-sender` = 2×3 = 6.
 | Regla | Pregunta | Resultado | Ejemplo |
 |---|---|---|---|
 | R1 | ¿Está en el registro? | no → DENY | agente `bot-x` no existe: DENY |
