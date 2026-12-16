@@ -3,7 +3,7 @@ Meta: el 22 dic poder decir "lo he montado yo" en tres temas que pidió Björn. 
 
 | # | Tema | Proyecto (gratis) | Responde a | Estado |
 |---|---|---|---|---|
-| 1 | Gobernanza de IA | Registro de sus agentes (dueño, alcance, modelo, coste, riesgo, cuándo aprueba una persona) + script que aplica las reglas y guarda un log. En local. | "Quién puede hacer qué, quién responde si falla, cómo se demuestra" | ○ por hacer (EMPEZAR POR AQUÍ) |
+| 1 | Gobernanza de IA | Registro de sus agentes (dueño, alcance, modelo, coste, riesgo, cuándo aprueba una persona) + script que aplica las reglas y guarda un log. En local. | "Quién puede hacer qué, quién responde si falla, cómo se demuestra" | ◐ en curso: R1–R4, log y registro hechos; tests escritos pero sin ejecutar por Ana; falta README |
 | 2 | Hosted agents / Foundry | Agente mínimo en contenedor Docker: usuario sin privilegios, límite CPU/memoria, salida de red restringida, trazas OpenTelemetry a visor local. Opcional: ejecutarlo con Microsoft Agent Framework (abierto). | Foundry hosted agents = contenedor aislado + identidad + trazas | ○ |
 | 3 | Landing zones | Partes gratis de Azure (grupos de gestión, 2–3 Azure Policy, RBAC, grupos de recursos, VNet con subredes; sin firewall/VPN/Bastion) o AWS Organizations + SCP; y leer el repo oficial del acelerador de landing zones (Azure/ALZ) para contar qué crea la versión completa. | Plataforma pone reglas, cada carga aterriza dentro | ○ |
 

@@ -1,14 +1,19 @@
-# HANDOFF · 16 dic 2026, ~17:00 (Madrid)
+# HANDOFF · 17 dic 2026, ~00:40 (Madrid)
 ## Hecho
-- Material previo (en el proyecto de Claude, no en este repo): dossier Prep_Entrevista_ArcTheory.md, Preguntas_Conductuales_ArcTheory.md, Banco_Historias_STAR.md, fichas arc_fichas/ y chuletas. NO rehacer.
-- Hechas hoy 6 fichas PNG (landing zones, Foundry/hosted agents, gobernanza) en el proyecto de Claude, carpeta knowledge/claude/arc_fichas_2/. Ana: "no me sirven, no aprendo así; necesito hacer un proyecto". Se descarta ese formato.
-- Investigado (Microsoft Learn, copias del 4–13 dic): ver DECISIONS.md D-5. Precios de hosted agents y firewall NO obtenidos ("$-"): no hay cifras.
-- Ana pidió: todo a GitHub, documentado para continuar con ChatGPT/Codex si se acaban los tokens (limite ~mié 17 dic 20:00 Madrid).
+- Repo montado: https://github.com/anacaballero/ai-agent-platform (privado). Ana lo tiene clonado en WSL Ubuntu: ~/projects/ai-agent-platform. Python 3.12.3 verificado en su máquina.
+- Proyecto 1 (gobernanza), carpeta projects/01-agent-governance/: SPEC.md, INFORME.md, registry.json (3 agentes ficticios, riesgo por agente y por acción), govern.py (reglas R1 agente en registro, R2 alcance, R3 presupuesto diario con state.json, R4 riesgo autonomía×impacto ≥ 6 pide persona, log audit.log.jsonl), test_govern.py (7 tests; pasan en el entorno de Claude).
+- Ana ejecutó ella misma: py/python3 --version, git clone, git pull, govern.py (R1, R2) y el log (2 líneas). Entiende: registry, R1–R4, de dónde salen autonomy/impact, el log.
+- Decisiones: D-7 (agentes de ejemplo), D-8 (riesgo por agente y acción). La fórmula autonomía×impacto es convención NUESTRA, no verificada como definición de Microsoft: no atribuirla a Microsoft.
+## Dónde se quedó (importante)
+- Ana NO ha ejecutado los tests ni entiende aún cómo `python3 -m unittest -v` encuentra test_govern.py. Se le explicó (inspector que abre test*.py y ejecuta funciones test_*) pero dijo "acabamos aquí con esto" a las 00:37: se paró en los tests. NO insistir con tests; son un extra opcional.
 ## Siguiente paso exacto
-1. (HECHO 16 dic) Repo privado github.com/anacaballero/ai-agent-platform creado por Ana; archivos base subidos.
-2. Empezar el proyecto 1 (gobernanza, local) siguiendo la guía de enseñanza de AGENTS.md: una instrucción por mensaje.
+1. Preguntarle (menú): (a) paso 9 = README del proyecto 1 con cómo contarlo en la entrevista, (b) retomar tests con un solo test, (c) pasar al proyecto 2 (contenedor Docker con límites y trazas).
+2. Recomendado: (a), luego proyecto 2.
+## Cómo enseñarle (recordatorio, ella lo ha repetido hoy)
+- ENSEÑAR PRIMERO EL CÓDIGO/FICHERO COMPLETO y explicarlo; solo después un comando. No pedirle comandos "a ciegas".
+- Un concepto por mensaje; no encadenar un paso nuevo hasta que ella diga que lo entiende; si se pierde, recapitular qué se ha hecho, qué queda y por qué toca.
+- Los comandos asumen que está en la carpeta que se indique; decir siempre desde qué carpeta (ya falló `cd` por eso).
+- Si cambia contenido suyo: "qué dice ahora → qué propongo → por qué" y esperar OK.
 ## Dudas abiertas
-- ¿Tiene ya cuenta de Azure? (decide proyecto 3).
-- Historia "discrepé…" y Arriva-combustible: pendientes de Ana.
-## Estado del hilo en Claude
-El hilo "Preparar entrevista Arc Theory con el prompt de arranque" es muy pesado: continuar en hilo nuevo con "Lee AGENTS.md y HANDOFF.md del repo ai-agent-platform y continúa".
+- ¿Tiene cuenta de Azure? (decide proyecto 3). Historia STAR "discrepé…" y Arriva-combustible: pendientes de Ana.
+- Tokens de Ana limitados hasta jue 17 dic 20:00 (Madrid); después pasan a Codex si se acaban.
