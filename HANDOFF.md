@@ -8,7 +8,8 @@
 ## Proyecto 2 (projects/02-contained-agent) · estado a las 01:15
 - Docker Desktop (Windows) con integración WSL activada para Ubuntu; `docker --version` = 29.6.2 en el Ubuntu de Ana. (Antes "not found": Docker Desktop cerrado / terminal vieja.)
 - Hecho y ejecutado por Ana: imagen `contained-agent` (Dockerfile: python:3.12-slim, usuario `agent`), 1) usuario sin privilegios (agent, no root), 2) límite de memoria (`--memory 30m --memory-swap 30m`, pidiendo 50 MB -> exit 137), 3) sin red (`--network none` -> network: blocked; con red normal: reachable), 4) disco de solo lectura (`--read-only` -> filesystem: read-only; sin la opción: writable).
-- Falta: `--cpus` (solo mostrarlo, sin experimento), comando final con todas las barandillas juntas, trazas OpenTelemetry (hay que añadir paquete pip a la imagen), README honesto y cómo contarlo.
+- Hecho también: comando final con todas las barandillas juntas (memory 100m, cpus 0.5, network none, read-only) -> memory_used_mb 20, network blocked, filesystem read-only, running_as_user agent. Ana lo ejecutó (01:16).
+- Falta: trazas OpenTelemetry (hay que añadir paquete pip a la imagen), README honesto y cómo contarlo.
 - Comando de referencia (desde projects/02-contained-agent): `docker build -t contained-agent . && docker run --rm --memory 30m --memory-swap 30m --network none contained-agent "write a report" 50 net`
 
 ## Dónde se quedó en el proyecto 1 (importante)
