@@ -1,10 +1,17 @@
-# HANDOFF · 17 dic 2026, ~00:40 (Madrid)
+# HANDOFF · 17 dic 2026, ~01:15 (Madrid)
 ## Hecho
 - Repo montado: https://github.com/anacaballero/ai-agent-platform (privado). Ana lo tiene clonado en WSL Ubuntu: ~/projects/ai-agent-platform. Python 3.12.3 verificado en su máquina.
 - Proyecto 1 (gobernanza), carpeta projects/01-agent-governance/: SPEC.md, INFORME.md, registry.json (3 agentes ficticios, riesgo por agente y por acción), govern.py (reglas R1 agente en registro, R2 alcance, R3 presupuesto diario con state.json, R4 riesgo autonomía×impacto ≥ 6 pide persona, log audit.log.jsonl), test_govern.py (7 tests; pasan en el entorno de Claude).
 - Ana ejecutó ella misma: py/python3 --version, git clone, git pull, govern.py (R1, R2) y el log (2 líneas). Entiende: registry, R1–R4, de dónde salen autonomy/impact, el log.
 - Decisiones: D-7 (agentes de ejemplo), D-8 (riesgo por agente y acción). La fórmula autonomía×impacto es convención NUESTRA, no verificada como definición de Microsoft: no atribuirla a Microsoft.
-## Dónde se quedó (importante)
+
+## Proyecto 2 (projects/02-contained-agent) · estado a las 01:15
+- Docker Desktop (Windows) con integración WSL activada para Ubuntu; `docker --version` = 29.6.2 en el Ubuntu de Ana. (Antes "not found": Docker Desktop cerrado / terminal vieja.)
+- Hecho y ejecutado por Ana: imagen `contained-agent` (Dockerfile: python:3.12-slim, usuario `agent`), 1) usuario sin privilegios (agent, no root), 2) límite de memoria (`--memory 30m --memory-swap 30m`, pidiendo 50 MB -> exit 137), 3) sin red (`--network none` -> network: blocked; con red normal: reachable).
+- Falta: `--read-only` (sistema de ficheros de solo lectura), `--cpus`, trazas OpenTelemetry (hay que añadir paquete pip a la imagen), README honesto y cómo contarlo.
+- Comando de referencia (desde projects/02-contained-agent): `docker build -t contained-agent . && docker run --rm --memory 30m --memory-swap 30m --network none contained-agent "write a report" 50 net`
+
+## Dónde se quedó en el proyecto 1 (importante)
 - Ana NO ha ejecutado los tests ni entiende aún cómo `python3 -m unittest -v` encuentra test_govern.py. Se le explicó (inspector que abre test*.py y ejecuta funciones test_*) pero dijo "acabamos aquí con esto" a las 00:37: se paró en los tests. NO insistir con tests; son un extra opcional.
 ## Siguiente paso exacto
 1. Preguntarle (menú): (a) paso 9 = README del proyecto 1 con cómo contarlo en la entrevista, (b) retomar tests con un solo test, (c) pasar al proyecto 2 (contenedor Docker con límites y trazas).
