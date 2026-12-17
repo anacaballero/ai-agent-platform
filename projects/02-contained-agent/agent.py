@@ -1,6 +1,7 @@
 import getpass
 import json
 import os
+import socket
 import sys
 
 
@@ -22,6 +23,15 @@ def eat_memory(megabytes):
     return len(block) // (1024 * 1024)
 
 
+def check_network():
+    # Try to open a connection to a public server by IP address (no DNS needed).
+    try:
+        socket.create_connection(("1.1.1.1", 443), timeout=3).close()
+        return "reachable"
+    except OSError:
+        return "blocked"
+
+
 def main():
     task = sys.argv[1] if len(sys.argv) > 1 else "read the data"
     result = {
@@ -30,9 +40,14 @@ def main():
         "running_as_user": getpass.getuser(),
         "user_id": os.getuid(),
     }
-    # Optional second argument: how many MB of memory to use (for the limits exercise)
-    if len(sys.argv) > 2:
-        result["memory_used_mb"] = eat_memory(int(sys.argv[2]))
+    # Optional extra arguments (for the limits exercises):
+    #   a number  -> use that many MB of memory
+    #   "net"     -> try to reach the internet
+    for arg in sys.argv[2:]:
+        if arg.isdigit():
+            result["memory_used_mb"] = eat_memory(int(arg))
+        elif arg == "net":
+            result["network"] = check_network()
     print(json.dumps(result))
 
 
