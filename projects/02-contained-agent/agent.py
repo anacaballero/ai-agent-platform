@@ -32,6 +32,16 @@ def check_network():
         return "blocked"
 
 
+def check_write():
+    # Try to create a file in /tmp (a place a normal user can usually write to).
+    try:
+        with open("/tmp/probe.txt", "w") as f:
+            f.write("hello")
+        return "writable"
+    except OSError:
+        return "read-only"
+
+
 def main():
     task = sys.argv[1] if len(sys.argv) > 1 else "read the data"
     result = {
@@ -43,11 +53,14 @@ def main():
     # Optional extra arguments (for the limits exercises):
     #   a number  -> use that many MB of memory
     #   "net"     -> try to reach the internet
+    #   "write"   -> try to create a file
     for arg in sys.argv[2:]:
         if arg.isdigit():
             result["memory_used_mb"] = eat_memory(int(arg))
         elif arg == "net":
             result["network"] = check_network()
+        elif arg == "write":
+            result["filesystem"] = check_write()
     print(json.dumps(result))
 
 
