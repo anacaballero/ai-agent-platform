@@ -6,5 +6,8 @@ RUN useradd --create-home agent
 WORKDIR /app
 COPY agent.py .
 
+# Tracing library (installed as root, before switching to the normal user)
+RUN pip install --no-cache-dir opentelemetry-sdk==1.46.1
+
 USER agent
 ENTRYPOINT ["python", "agent.py"]
