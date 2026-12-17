@@ -1,4 +1,4 @@
-# HANDOFF · 17 dic 2026, ~01:20 (Madrid)
+# HANDOFF · 17 dic 2026, ~01:25 (Madrid)
 ## Hecho
 - Repo montado: https://github.com/anacaballero/ai-agent-platform (privado). Ana lo tiene clonado en WSL Ubuntu: ~/projects/ai-agent-platform. Python 3.12.3 verificado en su máquina.
 - Proyecto 1 (gobernanza), carpeta projects/01-agent-governance/: SPEC.md, INFORME.md, registry.json (3 agentes ficticios, riesgo por agente y por acción), govern.py (reglas R1 agente en registro, R2 alcance, R3 presupuesto diario con state.json, R4 riesgo autonomía×impacto ≥ 6 pide persona, log audit.log.jsonl), test_govern.py (7 tests; pasan en el entorno de Claude).
@@ -9,7 +9,7 @@
 - Docker Desktop (Windows) con integración WSL activada para Ubuntu; `docker --version` = 29.6.2 en el Ubuntu de Ana. (Antes "not found": Docker Desktop cerrado / terminal vieja.)
 - Hecho y ejecutado por Ana: imagen `contained-agent` (Dockerfile: python:3.12-slim, usuario `agent`), 1) usuario sin privilegios (agent, no root), 2) límite de memoria (`--memory 30m --memory-swap 30m`, pidiendo 50 MB -> exit 137), 3) sin red (`--network none` -> network: blocked; con red normal: reachable), 4) disco de solo lectura (`--read-only` -> filesystem: read-only; sin la opción: writable).
 - Hecho también: comando final con todas las barandillas juntas (memory 100m, cpus 0.5, network none, read-only) -> memory_used_mb 20, network blocked, filesystem read-only, running_as_user agent. Ana lo ejecutó (01:16).
-- Falta: trazas OpenTelemetry (hay que añadir paquete pip a la imagen), README honesto y cómo contarlo.
+- Trazas OpenTelemetry HECHAS y ejecutadas por Ana en el contenedor (4 spans: agent_run padre + choose_action, check_network, check_write). README.md e INTERVIEW_NOTES.md del proyecto 2 escritos (borrador, Ana no los ha leído aún). PROYECTO 2 CERRADO salvo su revisión.
 - Comando de referencia (desde projects/02-contained-agent): `docker build -t contained-agent . && docker run --rm --memory 30m --memory-swap 30m --network none contained-agent "write a report" 50 net`
 
 ## Dónde se quedó en el proyecto 1 (importante)
