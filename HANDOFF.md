@@ -6,6 +6,13 @@
   - Grupos de gestión alz > platform / landingzones / sandbox; suscripción en sandbox.
   - Policies: rg-eu-only en alz (probada), sandbox-no-costly en sandbox (aplicada por Ana, probada con public IP).
   - Ana trabaja en su Chrome (extensión de Claude conectada) y Cloud Shell (Bash, sin storage).
+## 19 dic tarde (hilo "Montar agentes en Azure para Arc Theory") · paso 0a EN CURSO
+- Costes verificados (Learn, 19 dic): Container Apps cuota gratis 180.000 vCPU-s + 360.000 GiB-s/mes por suscripción; Log Analytics 5 GB/mes gratis por cuenta de facturación; Foundry: agentes sin cargo, solo tokens (gpt-4.1-nano 0,10/0,40 $ por 1M según azurespeed.com, CONFIRMAR en portal).
+- Hecho por Ana: `docker tag contained-agent ghcr.io/anacaballero/contained-agent:v1`, token GitHub (write:packages, 7 días, NO está en el repo), `docker login ghcr.io`, `docker push` (digest sha256:b871854bd6d1…), package puesto PÚBLICO (comprobado: descarga anónima OK).
+- Azure: providers Microsoft.App y Microsoft.OperationalInsights registrados; resource group `rg-agent-sandbox` (swedencentral, tags owner=ana purpose=arc-prep) creado.
+- Pendiente: `az containerapp env create --name env-agent-sandbox --resource-group rg-agent-sandbox --location swedencentral` (Ana no confirmó si lo ejecutó) → `az containerapp job create` (Manual, image ghcr.io/anacaballero/contained-agent:v1, --cpu 0.25 --memory 0.5Gi, args "write a report" net) → `az containerapp job start` → logs con Log Analytics (ContainerAppConsoleLogs_CL). Al final: borrar `rg-agent-sandbox`.
+- Ana se perdió con GitHub Actions/yml: descartado. Ir paso a paso: analogía (portátil ↔ Azure: Docker Desktop = environment, docker run = Job, pantalla = Log Analytics), explicar cada palabra en tabla, un comando por mensaje.
+
 ## Siguiente paso exacto
 0. DOMINGO 20 dic (Ana eligió "los dos" a las 18:10 del 19 dic):
    a) Agente del proyecto 2 en Azure Container Apps dentro de la landing zone. ANTES: verificar en Learn/precios la cuota gratis de Container Apps y cómo evitar ACR de pago (p. ej. imagen en ghcr.io) y Log Analytics. Comprobar que las policies de sandbox no lo bloquean.
