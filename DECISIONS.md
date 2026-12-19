@@ -7,3 +7,5 @@
 - D-6 (16 dic) Repo y documentación como fuente única; AGENTS.md es el contrato para cualquier modelo. Por qué: portabilidad Claude↔ChatGPT/Codex.
 - D-7 (16 dic) Proyecto 1 con agentes de ejemplo ficticios (opción A), no los reales. Por qué: más rápido y evita afirmar algo falso sobre proyectos reales; cambiar a reales = editar registry.json.
 - D-8 (16 dic) Riesgo por agente Y por acción: cada agente tiene autonomy/impact por defecto y un 'action_risk' opcional que lo sustituye para una acción. Por qué: Ana lo pidió; evita pedir persona para acciones inofensivas (ruido).
+- D-9 (19 dic) Proyecto 3 en Azure real con pay-as-you-go y solo recursos sin coste (grupos de gestión, Policy, RG vacío) + budget de 1 SEK. Por qué: Ana no era elegible a la cuenta gratuita y eligió esta opción; permite decir "lo he montado yo". Foundry/hosted agents NO se despliegan (cobrarían).
+- D-10 (19 dic) Policies a la altura más alta donde siempre deban cumplirse: rg-eu-only en alz, coste solo en sandbox. Para rg se usa 'Allowed locations for resource groups' (la de 'Allowed locations' no cubre grupos de recursos).

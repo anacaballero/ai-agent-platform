@@ -25,8 +25,9 @@ az policy assignment create --name rg-require-owner --display-name "Resource gro
   --scope "$MG_ROOT" --policy "$(builtin 'Require a tag on resource groups')" \
   --params '{"tagName":{"value":"owner"}}'
 
-# R3 (solo sandbox): prohibido crear lo que cobra por hora (barandilla de coste).
-az policy assignment create --name sandbox-no-costly --display-name "Sandbox: no costly resource types" \
+# R3 (solo sandbox) · APLICADA POR ANA Y PROBADA el 19 dic 2026: prohibido lo que cobra por hora.
+#   Prueba: az network public-ip create -g rg-test-se -n pip-test -l swedencentral -> RequestDisallowedByPolicy
+az policy assignment create --name sandbox-no-costly --display-name "Sandbox: no costly resources" \
   --scope "$MG_SANDBOX" --policy "$(builtin 'Not allowed resource types')" \
   --params '{"listOfResourceTypesNotAllowed":{"value":[
     "Microsoft.Network/azureFirewalls",
