@@ -10,11 +10,16 @@ MG_SANDBOX=/providers/Microsoft.Management/managementGroups/sandbox
 # Busca el ID de una política integrada (built-in) por su nombre visible.
 builtin() { az policy definition list --query "[?displayName=='$1'].name | [0]" -o tsv; }
 
-# R1 (toda la organización): solo se puede crear en regiones de la UE elegidas (residencia de datos).
-az policy assignment create --name allowed-locations --display-name "Allowed locations (EU)" \
-  --scope "$MG_ROOT" --policy "$(builtin 'Allowed locations')" \
+# R1 (toda la organización) · APLICADA Y PROBADA el 19 dic 2026:
+# los grupos de recursos solo pueden crearse en regiones de la UE.
+#   Prueba: az group create -n rg-test-us -l eastus        -> RequestDisallowedByPolicy (bloqueado)
+#           az group create -n rg-test-se -l swedencentral -> Succeeded
+# (La política "Allowed locations" cubre recursos, NO grupos de recursos; por eso se usa esta.)
+az policy assignment create --name rg-eu-only --display-name "Resource groups only in EU" \
+  --scope "$MG_ROOT" --policy "$(builtin 'Allowed locations for resource groups')" \
   --params '{"listOfAllowedLocations":{"value":["swedencentral","northeurope","westeurope"]}}'
 
+# --- Pendientes (aún NO aplicadas) ---
 # R2 (toda la organización): cada grupo de recursos debe llevar la etiqueta "owner" (quién responde).
 az policy assignment create --name rg-require-owner --display-name "Resource groups need an owner tag" \
   --scope "$MG_ROOT" --policy "$(builtin 'Require a tag on resource groups')" \
