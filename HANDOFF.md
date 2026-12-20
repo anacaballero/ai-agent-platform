@@ -13,6 +13,14 @@
 - Pendiente: `az containerapp env create --name env-agent-sandbox --resource-group rg-agent-sandbox --location swedencentral` (Ana no confirmó si lo ejecutó) → `az containerapp job create` (Manual, image ghcr.io/anacaballero/contained-agent:v1, --cpu 0.25 --memory 0.5Gi, args "write a report" net) → `az containerapp job start` → logs con Log Analytics (ContainerAppConsoleLogs_CL). Al final: borrar `rg-agent-sandbox`.
 - Ana se perdió con GitHub Actions/yml: descartado. Ir paso a paso: analogía (portátil ↔ Azure: Docker Desktop = environment, docker run = Job, pantalla = Log Analytics), explicar cada palabra en tabla, un comando por mensaje.
 
+## 20 dic, 17:30 · DECISIÓN DE ANA: todo en la cuenta con crédito ("rachel")
+- Ana decide hacer el agente (Container Apps + trazas a Application Insights) y Foundry en su SEGUNDA cuenta Azure (cuenta gratuita, crédito ~200 $ hasta ~19 ene 2027, budget 100 €/mes con avisos). La tarjeta de esa cuenta es de un familiar: NO tocar pago ni pulsar "Upgrade now".
+- Esa cuenta NO tiene landing zone ni policies. Opcional (gratis, ~10 min): recrear MG + policy rg-eu-only con projects/03-landing-zone/ para poder decir "inside a landing zone".
+- Lo de Docker NO se repite: la image `ghcr.io/anacaballero/contained-agent:v1` es pública y sirve para cualquier cuenta.
+- En la cuenta de Ana queda `rg-agent-sandbox` VACÍO (coste 0). Borrar cuando ella diga.
+- Material visual: panel de 12 tarjetas https://claude.ai/artifact/3ibyhPQo5nxw2mrHjfvr4k (fuente en la carpeta del proyecto arc-theory-prep/panel/index.html). Seguir sus pasos: tarjetas 6 (env + job) y 7–12 (trazas a Application Insights).
+- Orden en la cuenta nueva (un paso por mensaje, analogía antes, coste antes de crear): 1) az login / cuenta correcta en Cloud Shell (`az account show`); 2) providers Microsoft.App + Microsoft.OperationalInsights; 3) RG swedencentral con tags; 4) env; 5) job v1 y ver logs; 6) App Insights + agent.py v2 (AzureMonitorTraceExporter, BatchSpanProcessor, force_flush) + secret; 7) Foundry con modelo pequeño (confirmar precio en el portal).
+
 ## Siguiente paso exacto
 0. DOMINGO 20 dic (Ana eligió "los dos" a las 18:10 del 19 dic):
    a) Agente del proyecto 2 en Azure Container Apps dentro de la landing zone. ANTES: verificar en Learn/precios la cuota gratis de Container Apps y cómo evitar ACR de pago (p. ej. imagen en ghcr.io) y Log Analytics. Comprobar que las policies de sandbox no lo bloquean.
