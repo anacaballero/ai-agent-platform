@@ -23,7 +23,8 @@
 
 ## 20–21 dic noche · cuenta rachel: estado
 - Ver projects/04-azure-rachel/README.md. Hecho: landing zone completa + rg-eu-only, providers, rg-agent-sandbox, env-agent-sandbox conectado a law-platform (rg-platform-management).
-- Job v1 ejecutado y logs leídos en Log Analytics (20 dic 23:39 UTC). SIGUIENTE EXACTO: App Insights + image v2 (requiere docker build/push en el WSL de Ana) y Foundry (precio antes).
+- Job v1 ejecutado y logs leídos en Log Analytics (20 dic 23:39 UTC). agent.py v2 + Dockerfile (sdk 1.45.3 + azure-monitor-opentelemetry-exporter 1.0.0b61; con 1.46.1 falla el import) escritos, probados en local y explicados a Ana ("trozo 1").
+- SIGUIENTE EXACTO (plan de 4 trozos acordado 21 dic 00:51): trozo 2 en el WSL de Ana: git fetch/checkout rama claude/project-thread-lq4q38, docker build -t ghcr.io/anacaballero/contained-agent:v2 projects/02-contained-agent, docker push (token GitHub write:packages; el de 7 días puede seguir válido). Trozo 3 en Cloud Shell: az monitor app-insights component create (workspace-based, workspace = law-platform) y sacar connectionString. Trozo 4: job update a v2 con secret appinsights-cs y env APPLICATIONINSIGHTS_CONNECTION_STRING=secretref:appinsights-cs, job start, ver en App Insights > Transaction search. Después Foundry.
 - Reglas nuevas de Ana (20 dic): Claude NO toca su pantalla salvo que lo pida; comandos en formato multilínea; si ya vio el código, bloque entero; explicar "en trozos" cuando lo pida; mensajes cortos.
 
 ## Siguiente paso exacto
