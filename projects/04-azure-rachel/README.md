@@ -21,8 +21,18 @@ az containerapp env update --name env-agent-sandbox --resource-group rg-agent-sa
 ```
    Resultado: destination=log-analytics, customerId 06219ae6-… (sharedKey sale null: Azure no devuelve secretos).
 
+7. Job `job-agent` (Manual, image v1, 0.25 CPU / 0.5Gi, timeout 120 s, sin reintentos, args "write a report" "net") creado y ejecutado (20 dic 23:39 UTC).
+   Logs leídos en law-platform con KQL:
+```bash
+az monitor log-analytics query --workspace "$LAW_ID" --analytics-query "ContainerAppConsoleLogs_CL
+  | where TimeGenerated > ago(1h) | project TimeGenerated, Log_s | order by TimeGenerated asc" -o table
+```
+   Resultado: spans agent_run > choose_action / check_network (mismo trace_id) y
+   {"action": "write_report", "running_as_user": "agent", "user_id": 1000, "network": "reachable"}.
+   Diferencia con el portátil: allí --network none daba "blocked"; en Container Apps la salida a internet está abierta por defecto.
+
 ## Siguiente
-- Job manual con `ghcr.io/anacaballero/contained-agent:v1` (--cpu 0.25 --memory 0.5Gi), `az containerapp job start`, leer logs en law-platform (tabla ContainerAppConsoleLogs_CL).
+- (hecho) Job manual con `ghcr.io/anacaballero/contained-agent:v1` (--cpu 0.25 --memory 0.5Gi), `az containerapp job start`, leer logs en law-platform (tabla ContainerAppConsoleLogs_CL).
 - Luego Application Insights + agent.py v2; luego Foundry (precio antes).
 - Al acabar: borrar rg-agent-sandbox y rg-platform-management.
 

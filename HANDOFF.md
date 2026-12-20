@@ -23,7 +23,7 @@
 
 ## 20–21 dic noche · cuenta rachel: estado
 - Ver projects/04-azure-rachel/README.md. Hecho: landing zone completa + rg-eu-only, providers, rg-agent-sandbox, env-agent-sandbox conectado a law-platform (rg-platform-management).
-- SIGUIENTE EXACTO: crear el Container Apps Job con la image v1 y leer sus logs. Luego App Insights (v2) y Foundry.
+- Job v1 ejecutado y logs leídos en Log Analytics (20 dic 23:39 UTC). SIGUIENTE EXACTO: App Insights + image v2 (requiere docker build/push en el WSL de Ana) y Foundry (precio antes).
 - Reglas nuevas de Ana (20 dic): Claude NO toca su pantalla salvo que lo pida; comandos en formato multilínea; si ya vio el código, bloque entero; explicar "en trozos" cuando lo pida; mensajes cortos.
 
 ## Siguiente paso exacto
