@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Paso 1 (versión completa) · Jerarquía recomendada por Microsoft (coste: 0)
+# Cuenta "rachel" (free account con crédito), 20 dic 2026. Se ejecuta en Azure Cloud Shell (Bash).
+# Fuente: Learn, Cloud Adoption Framework > Management groups (consultado 20 dic 2026)
+# https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups
+#
+# Resultado:
+#   Tenant Root Group
+#   └── alz                    raíz intermedia (las policies de toda la organización van aquí)
+#       ├── platform           servicios comunes
+#       │   ├── management     logs y monitorización
+#       │   ├── connectivity   red hub, firewall, DNS
+#       │   ├── identity       identidad
+#       │   └── security       herramientas de seguridad / SIEM (posición bajo platform: confianza MODERADA)
+#       ├── landingzones       donde aterrizan los workloads
+#       │   ├── corp           apps internas (conectadas a la red de la empresa)
+#       │   └── online         apps públicas (de cara a internet)
+#       ├── sandbox            pruebas; aquí va la suscripción
+#       └── decommissioned     subscriptions dadas de baja
+# "Local" (también en Learn) no se crea: no verificado qué es.
+# Solo se crean grupos vacíos: ninguno tiene subscription salvo sandbox.
+set -euo pipefail
+
+az account management-group create --name alz --display-name "ALZ (organization root)"
+
+for mg in platform landingzones sandbox decommissioned; do
+  az account management-group create --name "$mg" --display-name "$mg" --parent alz
+done
+
+for mg in management connectivity identity security; do
+  az account management-group create --name "$mg" --display-name "$mg" --parent platform
+done
+
+for mg in corp online; do
+  az account management-group create --name "$mg" --display-name "$mg" --parent landingzones
+done
+
+# Mover la suscripción al grupo sandbox: hereda lo que se asigne a sandbox y a alz.
+SUB_ID=$(az account show --query id -o tsv)
+az account management-group subscription add --name sandbox --subscription "$SUB_ID"
+
+# Comprobar el árbol
+az account management-group show --name alz --expand --recurse \
+  --query "children[].{name:name, children:children[].name}" -o json
