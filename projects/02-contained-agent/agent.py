@@ -6,11 +6,22 @@ import sys
 
 from opentelemetry import trace
 from opentelemetry.sdk.trace import TracerProvider
-from opentelemetry.sdk.trace.export import ConsoleSpanExporter, SimpleSpanProcessor
+from opentelemetry.sdk.resources import Resource
+from opentelemetry.sdk.trace.export import BatchSpanProcessor, ConsoleSpanExporter, SimpleSpanProcessor
 
 # Tracing: every span is printed to stderr (the screen), so the JSON result on stdout stays clean.
-provider = TracerProvider()
+provider = TracerProvider(resource=Resource.create({"service.name": "contained-agent"}))
 provider.add_span_processor(SimpleSpanProcessor(ConsoleSpanExporter(out=sys.stderr)))
+
+# v2: if Azure gives us the address of an Application Insights resource, ALSO send the spans there.
+# The connection string comes from an environment variable (a secret in Azure), never from the code.
+CONNECTION_STRING = os.environ.get("APPLICATIONINSIGHTS_CONNECTION_STRING")
+if CONNECTION_STRING:
+    from azure.monitor.opentelemetry.exporter import AzureMonitorTraceExporter
+
+    provider.add_span_processor(
+        BatchSpanProcessor(AzureMonitorTraceExporter(connection_string=CONNECTION_STRING))
+    )
 trace.set_tracer_provider(provider)
 tracer = trace.get_tracer("contained-agent")
 
@@ -90,6 +101,9 @@ def main():
     # One trace per run: "agent_run" is the parent span; the steps above are its children.
     with tracer.start_as_current_span("agent_run"):
         run()
+    # Batch sends spans in groups, in the background. The container stops right after this line,
+    # so we force the last group to be sent before exiting.
+    provider.force_flush()
 
 
 if __name__ == "__main__":
