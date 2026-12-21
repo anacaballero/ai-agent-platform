@@ -49,15 +49,35 @@ Resultado: spans agent_run > choose_action / check_network (mismo trace_id) y
 {"action": "write_report", "running_as_user": "agent", "user_id": 1000, "network": "reachable"}.
 Diferencia con el portátil: allí --network none daba "blocked"; en Container Apps la salida a internet está abierta por defecto.
 
-### ▶ 6. Agente v2: trazas a Application Insights
+### ✓ 6. Agente v2: trazas a Application Insights (21 dic)
 v1 y v2 hacen lo mismo; v2 ADEMÁS envía las trazas a App Insights si existe APPLICATIONINSIGHTS_CONNECTION_STRING.
-App Insights será workspace-based sobre law-platform: los datos acaban en la misma caja negra, en tablas App….
-- 6.1 ✓ Código v2 (agent.py + Dockerfile) escrito, probado y explicado.
-- 6.2 En el WSL de Ana: `cd` al repo, `git fetch` + `git checkout claude/project-thread-lq4q38` + `git pull`,
-  `docker build -t ghcr.io/anacaballero/contained-agent:v2 projects/02-contained-agent`, `docker push …:v2`. UN comando por mensaje.
-- 6.3 Cloud Shell: `az monitor app-insights component create` (workspace = law-platform), sacar connectionString. Coste antes.
-- 6.4 Cloud Shell: job a v2 con secret `appinsights-cs` y env `APPLICATIONINSIGHTS_CONNECTION_STRING=secretref:appinsights-cs`, job start.
-- 6.5 Ver la traza en App Insights › Transaction search.
+Analogías: caja negra = law-platform (guarda); buzón = App Insights (recibe, guarda en la caja negra y dibuja).
+- 6.1 Código v2 (agent.py + Dockerfile).
+- 6.2 WSL: `git fetch` + `git checkout claude/project-thread-lq4q38`, `docker build -t ghcr.io/anacaballero/contained-agent:v2 projects/02-contained-agent`,
+  `docker push …:v2` → digest sha256:535beaae463e… (token de 7 días aún válido).
+- 6.3 Buzón (coste ~0: se factura como ingesta de Log Analytics, 5 GB/mes gratis):
+```bash
+LAW_RID=$(az monitor log-analytics workspace show -g rg-platform-management -n law-platform --query id -o tsv)
+az monitor app-insights component create --app appi-agent-sandbox --resource-group rg-agent-sandbox \
+  --location swedencentral --workspace "$LAW_RID" --application-type web
+```
+- 6.4 Job a v2 con secret (la connection string nunca en claro ni en el repo):
+```bash
+CS=$(az monitor app-insights component show --app appi-agent-sandbox -g rg-agent-sandbox --query connectionString -o tsv)
+az containerapp job secret set --name job-agent -g rg-agent-sandbox --secrets appinsights-cs="$CS"
+az containerapp job update --name job-agent -g rg-agent-sandbox --image ghcr.io/anacaballero/contained-agent:v2 \
+  --set-env-vars APPLICATIONINSIGHTS_CONNECTION_STRING=secretref:appinsights-cs
+az containerapp job start --name job-agent -g rg-agent-sandbox
+```
+- 6.5 Traza leída (21 dic 18:35 UTC) en las tablas App* de law-platform:
+```bash
+az monitor log-analytics query --workspace "$LAW_ID" --analytics-query "union AppRequests, AppDependencies
+| where TimeGenerated > ago(1h) | project TimeGenerated, Name, DurationMs, Id, ParentId, OperationId | order by TimeGenerated asc" -o table
+```
+  Resultado: agent_run (6 ms) > choose_action (0 ms) + check_network (5 ms), mismo OperationId; ParentId de los hijos = Id de agent_run.
+
+Primer paso de cada sesión de Cloud Shell (sin storage se olvida): 
+`az config set extension.use_dynamic_install=yes_without_prompt` y `az config set extension.dynamic_install_allow_preview=true`.
 
 ### ○ 7. Agente en Foundry con modelo pequeño (precio antes)
 
