@@ -80,6 +80,11 @@ Primer paso de cada sesión de Cloud Shell (sin storage se olvida):
 `az config set extension.use_dynamic_install=yes_without_prompt` y `az config set extension.dynamic_install_allow_preview=true`.
 
 ### ○ 7. Agente en Foundry con modelo pequeño (precio antes)
+- 7.0 ✓ Cuota (21 dic 23:40, `az cognitiveservices usage list --location swedencentral`): GlobalStandard y DataZoneStandard = 0
+  (cuenta gratuita); **OpenAI.Standard.gpt-4o-mini = 200** (regional, Sweden Central). → Único camino sin pagar:
+  desplegar gpt-4o-mini con SKU **Standard** en swedencentral (los datos no salen de Suecia). Precio oficial no visible
+  en la web (salía `$-`); una prueba de 10–20 mensajes cuesta céntimos. Confirmar precio en el portal al desplegar.
+- Siguiente: crear recurso/proyecto Foundry en rg-agent-sandbox (swedencentral), desplegar gpt-4o-mini Standard, crear agente.
 
 ### Al acabar: borrar rg-agent-sandbox y rg-platform-management.
 

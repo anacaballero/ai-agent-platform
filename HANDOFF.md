@@ -24,7 +24,7 @@
 ## 20–21 dic noche · cuenta rachel: estado
 - Ver projects/04-azure-rachel/README.md. Hecho: landing zone completa + rg-eu-only, providers, rg-agent-sandbox, env-agent-sandbox conectado a law-platform (rg-platform-management).
 - Job v1 ejecutado y logs leídos en Log Analytics (20 dic 23:39 UTC). agent.py v2 + Dockerfile (sdk 1.45.3 + azure-monitor-opentelemetry-exporter 1.0.0b61; con 1.46.1 falla el import) escritos, probados en local y explicados a Ana ("trozo 1").
-- NUMERACIÓN: la de projects/04-azure-rachel/README.md (pasos 1–7). 21 dic 19:57: paso 6 HECHO (image v2, App Insights appi-agent-sandbox sobre law-platform, job v2 con secret, traza leída). SIGUIENTE: paso 7 Foundry (precio antes) o preparar cómo contarlo para la entrevista del 22 dic 10:30. Al acabar: borrar rg-agent-sandbox y rg-platform-management.
+- NUMERACIÓN: la de projects/04-azure-rachel/README.md (pasos 1–7). 21 dic 19:57: paso 6 HECHO (image v2, App Insights appi-agent-sandbox sobre law-platform, job v2 con secret, traza leída). SIGUIENTE: paso 7 Foundry: cuota comprobada, solo hay gpt-4o-mini SKU Standard (regional) = 200 en swedencentral; Global = 0 o preparar cómo contarlo para la entrevista del 22 dic 10:30. Al acabar: borrar rg-agent-sandbox y rg-platform-management.
 - Reglas nuevas de Ana (20 dic): Claude NO toca su pantalla salvo que lo pida; comandos en formato multilínea; si ya vio el código, bloque entero; explicar "en trozos" cuando lo pida; mensajes cortos.
 
 ## Siguiente paso exacto
