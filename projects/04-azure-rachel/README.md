@@ -8,7 +8,9 @@ Repetir el agente (Container Apps Job + trazas) y Foundry en la segunda cuenta. 
 ### ✓ 1. Comprobar que estamos en la cuenta rachel (`az account show`)
 
 ### ✓ 2. Landing zone + policy
-- Árbol completo de management groups: `../03-landing-zone/01b_management_groups_full.sh` (subscription en sandbox).
+- 2.1 Árbol estándar de Microsoft: alz > platform [management (para los logs), connectivity, identity, security],
+  landingzones [corp, online], sandbox, decommissioned. Script: `../03-landing-zone/01b_management_groups_full.sh`.
+- 2.2 Mover "Azure subscription 1" (la única) a sandbox. Los grupos de platform quedan vacíos.
 - Policy `rg-eu-only` en alz (`../03-landing-zone/02_policies.sh`, solo R1). Probada: eastus → RequestDisallowedByPolicy.
 - NO se aplicó `sandbox-no-costly`: el environment tiene IP pública gestionada (staticIp) y podría bloquearlo (inferencia).
 
@@ -20,7 +22,8 @@ Repetir el agente (Container Apps Job + trazas) y Foundry en la segunda cuenta. 
 4.0 Environment `env-agent-sandbox` (Consumption). La CLI actual no crea Log Analytics: quedó sin destino de logs.
 La caja negra va APARTE del environment (imita platform › management); el environment solo se conecta a ella:
 ```bash
-# 4.1 carpeta de la caja negra
+# 4.1 carpeta de la caja negra (torre de control). Va en la MISMA subscription: en el estándar iría en una
+#     subscription propia dentro de platform › management, pero solo tenemos una (decidido 20 dic ~20:05)
 az group create --name rg-platform-management --location swedencentral --tags owner=ana purpose=platform-logs
 # 4.2 la caja negra (Log Analytics workspace)
 az monitor log-analytics workspace create --resource-group rg-platform-management --workspace-name law-platform --location swedencentral
