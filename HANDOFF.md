@@ -21,6 +21,12 @@
 - Material visual: panel de 12 tarjetas https://claude.ai/artifact/3ibyhPQo5nxw2mrHjfvr4k (fuente en la carpeta del proyecto arc-theory-prep/panel/index.html). Seguir sus pasos: tarjetas 6 (env + job) y 7–12 (trazas a Application Insights).
 - Orden en la cuenta nueva (un paso por mensaje, analogía antes, coste antes de crear): 1) az login / cuenta correcta en Cloud Shell (`az account show`); 2) providers Microsoft.App + Microsoft.OperationalInsights; 3) RG swedencentral con tags; 4) env; 5) job v1 y ver logs; 6) App Insights + agent.py v2 (AzureMonitorTraceExporter, BatchSpanProcessor, force_flush) + secret; 7) Foundry con modelo pequeño (confirmar precio en el portal).
 
+## 20–21 dic noche · cuenta rachel: estado
+- Ver projects/04-azure-rachel/README.md. Hecho: landing zone completa + rg-eu-only, providers, rg-agent-sandbox, env-agent-sandbox conectado a law-platform (rg-platform-management).
+- Job v1 ejecutado y logs leídos en Log Analytics (20 dic 23:39 UTC). agent.py v2 + Dockerfile (sdk 1.45.3 + azure-monitor-opentelemetry-exporter 1.0.0b61; con 1.46.1 falla el import) escritos, probados en local y explicados a Ana ("trozo 1").
+- NUMERACIÓN: la de projects/04-azure-rachel/README.md (pasos 1–7). 21 dic 19:57: paso 6 HECHO (image v2, App Insights appi-agent-sandbox sobre law-platform, job v2 con secret, traza leída). SIGUIENTE: paso 7 Foundry: cuota comprobada, solo hay gpt-4o-mini SKU Standard (regional) = 200 en swedencentral; Global = 0 o preparar cómo contarlo para la entrevista del 22 dic 10:30. Al acabar: borrar rg-agent-sandbox y rg-platform-management.
+- Reglas nuevas de Ana (20 dic): Claude NO toca su pantalla salvo que lo pida; comandos en formato multilínea; si ya vio el código, bloque entero; explicar "en trozos" cuando lo pida; mensajes cortos.
+
 ## Siguiente paso exacto
 0. DOMINGO 20 dic (Ana eligió "los dos" a las 18:10 del 19 dic):
    a) Agente del proyecto 2 en Azure Container Apps dentro de la landing zone. ANTES: verificar en Learn/precios la cuota gratis de Container Apps y cómo evitar ACR de pago (p. ej. imagen en ghcr.io) y Log Analytics. Comprobar que las policies de sandbox no lo bloquean.
